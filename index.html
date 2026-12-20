@@ -345,6 +345,7 @@ section{padding:var(--section-pad) 0}
   border-radius:14px;padding:14px 18px;font-size:13px;font-weight:600;color:var(--ink-60);
 }
 .ph-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);opacity:.35;width:44%;}
+.family-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .check-list{margin-top:36px;display:flex;flex-direction:column;gap:0}
 .check-list li{
   display:flex;gap:18px;align-items:flex-start;padding:22px 0;
@@ -506,6 +507,7 @@ footer{
   .svc-row p{grid-column:2}
   .svc-row .svc-arr{display:none}
   .family-media{aspect-ratio:4/3;order:-1}
+  .family-media.has-video{aspect-ratio:4/5}
 }
 @media (max-width:680px){
   .nav-links{display:none}
@@ -543,6 +545,7 @@ footer{
       <a href="#approach">Our approach</a>
       <a href="#partners">Referrals</a>
       <a href="#contact">Contact</a>
+      <a href="/careers.html">Careers</a>
       <a href="#feedback">Feedback</a>
     </div>
     <a href="/referral.html" class="btn btn-primary btn-sm">Make a referral <span class="arr">→</span></a>
@@ -795,9 +798,8 @@ footer{
         <li data-reveal style="--d:.24s"><span class="tick">✓</span>Easy to talk to — and easy to change things when life changes</li>
       </ul>
     </div>
-    <div class="family-media" data-reveal style="--d:.1s">
-      <img class="ph-mark" src="assets/logo-black.png" alt="">
-      <div class="ph-label">📷 Image placeholder — participant &amp; worker doing an everyday activity together (candid, warm, natural light)</div>
+    <div class="family-media has-video" data-reveal style="--d:.1s">
+      <video src="assets/videos/team-wave.mp4" poster="assets/videos/team-wave-poster.jpg" muted loop playsinline preload="metadata" aria-label="The Reach Supports community waving hello at our Christmas party"></video>
     </div>
   </div>
 </section>
@@ -958,6 +960,7 @@ footer{
         <h4>Contact</h4>
         <a href="mailto:management@reachsupports.com">management@reachsupports.com</a>
         <a href="/referral.html">Make a referral</a>
+        <a href="/careers.html">Work with us</a>
         <a href="#feedback">Feedback &amp; complaints</a>
       </div>
       <div class="foot-col">
@@ -1008,7 +1011,7 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
 /* --- Hero video cards: play only while visible --- */
-const cardVids = document.querySelectorAll('.v-card video');
+const cardVids = document.querySelectorAll('.v-card video, .family-media video');
 if (prefersReduced) {
   cardVids.forEach(v => v.removeAttribute('loop'));
 } else {
